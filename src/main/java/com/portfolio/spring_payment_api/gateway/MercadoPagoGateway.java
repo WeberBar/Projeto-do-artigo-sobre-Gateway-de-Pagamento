@@ -17,7 +17,7 @@ public class MercadoPagoGateway implements PaymentGateway {
 
     private final RestClient restClient;
 
-    public MercadoPagoGateway(@Value("{mercadopago.access.token}") String accessToken) {
+    public MercadoPagoGateway(@Value("${mercadopago.access.token}") String accessToken) {
         this.restClient = RestClient.builder().baseUrl("https://api.mercadopago.com/v1")
                 .defaultHeader("Authorization", "Bearer " + accessToken).build();
     }
