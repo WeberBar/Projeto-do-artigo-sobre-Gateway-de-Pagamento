@@ -16,10 +16,13 @@ import com.portfolio.spring_payment_api.models.Order;
 public class MercadoPagoGateway implements PaymentGateway {
 
     private final RestClient restClient;
+    private final String payerEmail;
 
-    public MercadoPagoGateway(@Value("${mercadopago.access.token}") String accessToken) {
+    public MercadoPagoGateway(@Value("${mercadopago.access.token}") String accessToken,
+            @Value("${mercadopago.payer.email}") String payerEmail) {
         this.restClient = RestClient.builder().baseUrl("https://api.mercadopago.com/v1")
                 .defaultHeader("Authorization", "Bearer " + accessToken).build();
+        this.payerEmail = payerEmail;
     }
 
     @Override
@@ -28,7 +31,7 @@ public class MercadoPagoGateway implements PaymentGateway {
         var requestBody = new MercadoPagoRequest(
                 order.getAmount(),
                 "pix",
-                new MercadoPagoRequest.Payer("cliente@email.com") // Em um app real, viria do request
+                new MercadoPagoRequest.Payer(payerEmail) // Em um app real, viria do request
         );
 
         // 2. Faz a chamada HTTP POST
